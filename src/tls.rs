@@ -314,11 +314,7 @@ impl Tls {
 
         // Check if the protocol name is for tls-alpn-01 and is the only protocol listed in the
         // extension. https://www.rfc-editor.org/rfc/rfc8737#section-3
-        if cursor == len && name == "acme-tls/1" {
-            return Ok(true);
-        }
-
-        Ok(false)
+        Ok(cursor == len && name == "acme-tls/1")
     }
 
     /// Parse and read a vector, and return a Vec<u8> with its data. Takes the length of the field

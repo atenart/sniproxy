@@ -80,7 +80,7 @@ pub(crate) async fn handle_stream(config: Arc<Config>, stream: TcpStream) -> Res
         Ok(conn) => conn,
         Err(e) => {
             tls::alert(rb.get_mut(), tls::AlertDescription::InternalError)?;
-            bail!("Could not connect to backend '{}': {e}", &backend.address);
+            bail!("Could not connect to backend '{}': {e}", backend.address);
         }
     };
 
